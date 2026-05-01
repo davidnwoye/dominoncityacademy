@@ -2,6 +2,9 @@
 
 use Illuminate\Support\Facades\Route;
 
+use App\Http\Controllers\DCA;
+// use App\Http\Controllers\Hotr;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -22,3 +25,12 @@ Route::get('/student', function(){
         return view('dcabasic.dcastudent');
 
 });
+Route::post('savedcastudent', [DCA::class, 'savedcastudent']);
+Route::post('dcalogin', [DCA::class, 'dcalogin']);
+Route::get('getdcastudent', [DCA::class, 'getdcastudent']);
+Route::get('getdcanumber', [DCA::class, 'getdcanumber']);
+Route::delete('deletedcastudent/{id}', [DCA::class, 'deletedcastudent']);
+
+
+
+// dcalogin

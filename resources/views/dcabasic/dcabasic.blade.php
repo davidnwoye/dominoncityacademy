@@ -25,9 +25,11 @@
                 <div class="container-fluid">
 <div class="row">
      <div class="col-md-3">
-            <button class="text-white bg-dark form-control">Admin Section</button>
+            <button class="text-white bg-dark form-control">Admin Section </button>
 
+            <button class="text-white bg-dark form-control number"> Records</button>
             <button class="text-white bg-dark form-control search">Search Records</button>
+
             <!-- <button class="text-white bg-dark form-control allstudent">All Student</button> -->
 
 
@@ -35,6 +37,40 @@
 
         </div>
         <div class="col-md-9">
+                         {{-- Delete Drug Modal --}}
+<div class="modal fade" id="deletemodaldrug" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h1 class="modal-title fs-5" id="exampleModalLabel">Delete Record</h1>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="updateinfo">
+            @csrf
+            <div class="mb-3">
+              {{-- <label for="recipient-name" class="col-form-label">ID:</label> --}}
+              <input type="text" hidden class="form-control" id="id4">
+            </div>
+            <div class="mb-3">
+              <label for="recipient-name" class="col-form-label">Are you sure you want to delete?</label>
+              {{-- <input type="date" class="form-control" name="date" id="dateu"> --}}
+            </div>
+            {{-- <div class="mb-3">
+              <label for="recipient-name" class="col-form-label">PV Number:</label>
+              <input type="text" class="form-control" name="expenses" id="expensesu">
+            </div>
+              --}}
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No</button>
+          <button type="button" class="btn btn-primary " id="deletebutton1">Yes</button>
+        </div>
+      </div>
+    </div>
+    </div>
+      
 {{-- Table --}}
           <div class="table-responsive modal-body patientl" style='background-color:gree;margin:auto; width:100%;' id="g1search">
             <div class="modal-body"> <p style="text-align: center;"> <b>Students Subject</b> Info</p>
@@ -42,16 +78,29 @@
                         {{-- <caption id="clslistmbal" style='background-color:black; width:15%;text-align:center;color:white;'>Close</caption> --}}
                         <thead>
                           <tr>
-                            <th scope="col">Community</th>
-                            <th scope="col">Event Date</th>
+                            <th scope="col">Date</th>
+                            <th scope="col">Surname</th>
 
 
-                            <th scope="col">Full Name</th>
-                            <th scope="col">Age</th>
-                            <th scope="col">Phone</th>
+                            <th scope="col">Other Name</th>
+                            <th scope="col">Address</th>
+                            <th scope="col">Reason</th>
                            
-                            <th scope="col">Daignosis</th>
-                            <th scope="col">Treatment Provided</th>
+                            <th scope="col">Email</th>
+                            <th scope="col">Phone</th>
+                            <th scope="col">Occupation</th>
+                            <th scope="col">Gender</th>
+                            <th scope="col">Marital Status</th>
+                            <th scope="col">DOB</th>
+                            <th scope="col">Born Again</th>
+                            <th scope="col">When</th>
+                            <th scope="col">Baptism</th>
+                            <th scope="col">Class Type</th>
+                            <th scope="col">Next of kin</th>
+                            <th scope="col">Department</th>
+                      
+
+
                          
                             <th scope="col" colspan="2">Action</th>
 
@@ -158,7 +207,7 @@ s2= $('#datetop').val();
           // alert('hey u');
           $.ajax({
             type:'get',
-            url:'getomiwavolunteer',
+            url:'getdcastudent',
             data: {'a1':s1, 'a2':s2},
             success:function(response){
               // console.log(response.s);
@@ -172,16 +221,24 @@ s2= $('#datetop').val();
  $('#stafflist4').html('');
       $('#stafflist4').append(
 
-                "<tr><td>" +item.community+
-                  "</td><td>"+item.date+"</td><td>"
-                                      +item.fullname+"</td><td>"
-                                      +item.age+"</td><td>"
-
-                                        +item.phone+"</td><td>"
-
-                                                                      +item.diagnosis+"</td><td>"
-                                                                        // +item.treatment+"</td><td>"
-                                                            +item.treatment+"</td><td><button class='btn btn-primary edith1' value="+item.id+">Edit</button></td><td><button class='btn btn-danger edith1' value="+item.id+">Deleter</button></td></td></tr>"
+                "<tr><td>" +item.date+
+                  "</td><td>"+item.surname+"</td><td>"
+                                      +item.othername+"</td><td>"
+                                      +item.address+"</td><td>"
+                                       +item.reason+"</td><td>"
+                                      +item.email+"</td><td>"
+                                       +item.phone+"</td><td>"
+                                       +item.occupation+"</td><td>"
+                                      +item.gender+"</td><td>"
+                                       +item.marital+"</td><td>"
+                                       +item.dob+"</td><td>"
+                                      +item.bornAgain+"</td><td>"
+                                       +item.when+"</td><td>"
+                                       +item.baptism+"</td><td>"
+                                      +item.classType+"</td><td>"
+                                       +item.nextOfKin+"</td><td>"
+                                    
+                                                            +item.department+"</td><td><button class='btn btn-primary edith1' value="+item.id+">Edit</button></td><td><button class='btn btn-danger delete1' value="+item.id+">Delete</button></td></td></tr>"
                                                                        
                                                           );
 
@@ -193,6 +250,65 @@ s2= $('#datetop').val();
           })
 
         });
+        function rea(){
+          $.ajax({
+
+          
+            type:'get',
+            url:'getdcanumber',
+            success:function (response){
+              // console.log(response.s);
+          $('.number').html( response.s+' Students registered');
+
+            }
+        
+
+
+          });
+        }
+        rea();
+        setInterval(rea, 5000);
+         $(document).on('click', '.delete1', function(e){
+            e.preventDefault();
+let c= $(this).val();
+// alert(c);
+$tr= $(this).closest('tr');
+
+let data= $tr.children('td').map(function(){
+
+return $(this).text();
+}).get();
+console.log(data);
+$('#deletemodaldrug').modal('show');
+$('#id4').val(c);
+
+
+
+            });
+
+
+       $('#deletebutton1').on('click', function(){
+         $.ajaxSetup({
+  headers: {
+      'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+  }
+});
+
+r1=  $('#id4').val();
+
+  $.ajax({
+                    type:'delete',
+                    url:'deletedcastudent/'+r1,
+                    success:function(response){
+                        console.log(response.s);
+$('#deletemodaldrug').modal('hide');
+
+                        alert(response.message);
+                        SelectAll();
+
+                    }
+                });
+       });
       });
       </script>
       @endsection

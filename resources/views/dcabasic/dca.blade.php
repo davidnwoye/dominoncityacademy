@@ -30,16 +30,16 @@
                     label{ font-size:15pt; font-variant: bold; }
                 </style>
                 
-              <form method="POST" id="teachregister"  action="/loginalmighty" onsubmit="">
+              <form method="POST" id="teachregister"  action="/dcalogin" onsubmit="">
                 @csrf
                <div class="container">
                 
                 <div class="row">
                   {{-- <img src="C:\Users\USER\Downloads\biz\farmland\public\images\phil.jpg" style='width:20%' alt=""> --}}
-                <img src="{{ asset('images/almight.jpeg') }}" style='max-width:30%; max-height:30%;margin:auto;'  alt=""> 
+                <img src="{{ asset('images/dca.jpg') }}" style='max-width:30%; max-height:30%;margin:auto;'  alt=""> 
                   <!-- <i><p class="text-center text-italic" style="">Welcome to</p></i> -->
                   <h2 style= "text-align:center; color:#4A0000; font-size:20pt;">Dominion City Academy  </h2>
-                  <i><b><p class="text-center text-italic" style="margin-top: 0;padding-top:0"> (AACS Staff)</p></b></i>
+                  <i><b><p class="text-center text-italic" style="margin-top: 0;padding-top:0"> (DCA Staff)</p></b></i>
                   <div class="col-md-6">
                      @if(Session::has('fail'))
                   <div> {{ Session::get('fail') }}</div>
@@ -101,7 +101,7 @@
                 </div>
                 <div class="row">
                   <div class="col-md-12">
-                  <br>  <button type="submit" style="background-color:#4A0000;color:white;" id="submit" class="btn btn- form-control">Login </button>
+                  <br>  <button type="submit" style="background-color:darkblue;color:white;" id="submit" class="btn btn- form-control">Login </button>
 
                   </div>
                 </div>

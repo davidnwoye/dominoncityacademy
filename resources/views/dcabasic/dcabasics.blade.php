@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Domnion City Academy</title>
+    <title>Dominion City Academy</title>
     <link rel="stylesheet" href="{{ asset('css/bootstrap.min.css') }}">
    <script src="{{ asset('jq/jquery.js') }}"></script> 
    <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -19,7 +19,7 @@
 <body class="bg-">
       <nav class="navbar navbar-expand-lg navbar-dark  fixed"  style='background-color: #4A0000;'>
         <div class="container-fluid">
-          <a class="navbar-brand" href="#">OMIWA Foundation- USA</a>
+          <a class="navbar-brand" href="#">Dominion City Academy</a>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDarkDropdown" aria-controls="navbarNavDarkDropdown" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
           </button>
